@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ts-attacks-mini"
+version = "0.1.0"
+description = "FGSM and PGD adversarial attacks for time series classifiers in PyTorch."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Danish Behnal" }]
+dependencies = ["torch>=2.6", "lightning>=2.5", "aeon>=1.0", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tsattacks"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=tsattacks --cov-report=term-missing"
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
