@@ -12,4 +12,6 @@
 
 ## Limitations
 
-## Use of AI tools
+## AI Tools Usage
+
+AI tools were used to write some docstrings and clean up the code.
